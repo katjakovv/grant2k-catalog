@@ -1,0 +1,15 @@
+{
+  "name": "grant2k-landing",
+  "private": true,
+  "scripts": {
+    "lint:css": "stylelint assets/tokens.css 'assets/css/*.css' assets/wholesale/form.css",
+    "purge:css": "purgecss --css 'assets/css/*.css' assets/wholesale/form.css --content index.html 'assets/**/*.js' --rejected --rejected-css",
+    "build:css": "node scripts/build-css.cjs"
+  },
+  "devDependencies": {
+    "csso": "5.0.5",
+    "lightningcss": "1.33.0",
+    "purgecss": "9.1.0",
+    "stylelint": "18.1.0"
+  }
+}

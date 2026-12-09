@@ -1,0 +1,115 @@
+/* Общая палитра интерфейса */
+:root {
+  --ink: #2f385a;
+  --orange: #ff5300;
+  --orange-hover: #e64a00;
+  --orange-strong: #c93f00;
+  --paper: #f5f5f7;
+  --muted: #5d6786;
+  --line: #dce2ec;
+  --soft: #e8ebf0;
+  --surface-selected: #fff5ee;
+  --white: #ffffff;
+  --on-dark: #414d70;
+  --on-dark-text: #c9cdd9;
+  --how-step-text: #c9cee0;
+  --shade: #202940;
+  --line-strong: #a9adbc;
+  --success: #1f7a45;
+  --error: #b42318;
+
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-56: 56px;
+  --space-85: 85px;
+
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-17-relative: 1.0625rem;
+  --text-18: 18px;
+  --text-19: 19px;
+  --text-20: 20px;
+  --text-20-relative: 1.25rem;
+  --text-21: 21px;
+  --text-21-relative: 1.3125rem;
+  --text-22: 22px;
+  --text-23: 23px;
+  --text-24: 24px;
+  --text-24-relative: 1.5rem;
+  --text-25: 25px;
+  --text-26: 26px;
+  --text-27: 27px;
+  --text-27-relative: 1.6875rem;
+  --text-28: 28px;
+  --text-28-relative: 1.75rem;
+  --text-30: 30px;
+  --text-32: 32px;
+  --text-34: 34px;
+  --text-36: 36px;
+  --text-36-relative: 2.25rem;
+  --text-38: 38px;
+  --text-40: 40px;
+  --text-44: 44px;
+  --text-50: 50px;
+  --text-55: 55px;
+  --text-62: 62px;
+  --text-68: 68px;
+  --text-80: 80px;
+}
+
+/* Цвета иллюстраций, покрытий и внешних площадок */
+#main .hero .hero-stage::before {
+  --metal-background: repeating-linear-gradient(179deg,transparent 0 2px,#e5f1f733 2.5px,transparent 3px 6px),
+    linear-gradient(115deg,#536570 0%,#b9c7ce 11%,#879ba6 20%,#ccd9df 28%,#718592 42%);
+  --metal-box-shadow: inset 0 1px 0 #e3edf1;
+}
+#main .hero .hero-stage::after {
+  --metal-background: linear-gradient(105deg,#90a2af40,transparent 12%,#a6bac338 28%,transparent 40%),
+    linear-gradient(#d7e3e8 0,#a5b6c0 2px,#536774 4px,#334653 90%,#273941);
+  --metal-border-top: 1px solid #b1bbc1;
+}
+#benefits .sw-gloss {
+  --finish: linear-gradient(155deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.75) 30%,rgba(255,255,255,0) 42%),linear-gradient(180deg,#e2372f,#a91d17);
+}
+#benefits .sw-satin {
+  --finish: linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),linear-gradient(180deg,#36532f,#24391f);
+}
+#benefits .sw-matte {
+  --finish: #ad4a3d;
+}
+#benefits .sw-hammer {
+  --finish: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.12' numOctaves='2' seed='4'/%3E%3CfeDiffuseLighting lighting-color='%23d39a80' surfaceScale='4'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23f)'/%3E%3C/svg%3E") center/cover,#4b2c22;
+}
+#catalog .pc[data-tone="232"] {
+  --product-tone: #f5ecd5;
+}
+#catalog .pc[data-tone="222"] {
+  --product-tone: #e4e6f3;
+}
+#catalog .pc[data-tone="mat"] {
+  --product-tone: #f4e2df;
+}
+#catalog .pc[data-tone="211"] {
+  --product-tone: #e3e8ee;
+}
+#catalog .pc[data-tone="kovka"] {
+  --product-tone: #efe5da;
+}
+#reviews {
+  --rating: #f2b01e;
+}
+:is(#product-dialog, #dealer-ask, #quiz) {
+  --ozon: #005bff;
+  --ozon-hover: #004ad1;
+  --vseinstrumenti: #e30613;
+  --vseinstrumenti-hover: #c00510;
+}

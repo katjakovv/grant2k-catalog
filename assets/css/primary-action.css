@@ -1,0 +1,27 @@
+/* Общий подъём для покупки, продолжения подбора и оптовой заявки. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(
+    #hero-buy, #partnership, .cd-purchase, .cd-save, .cp-add, .cp-ask,
+    .qz-dealer, .qz-save-btn, .ms-buy,
+    .qz-continue, #wh-open, #crm-preview form .b24-form-btn[type="submit"]
+  ) {
+    transition: background-color .2s, color .2s, border-color .2s, translate 160ms ease-out;
+  }
+  :is(
+    #hero-buy, #partnership, .cd-purchase, .cd-save, .cp-add, .cp-ask,
+    .qz-dealer, .qz-save-btn, .ms-buy,
+    .qz-continue, #wh-open, #crm-preview form .b24-form-btn[type="submit"]
+  ):hover:not(:active, :disabled, [aria-disabled="true"]) {
+    translate: 0 -2px;
+  }
+  /* Сохраняем наведение у нижней границы, пока кнопка приподнята. */
+  :is(
+    #hero-buy, #partnership, .cd-purchase, .cd-save, .cp-add, .cp-ask,
+    .qz-dealer, .qz-save-btn, .ms-buy,
+    .qz-continue, #wh-open, #crm-preview form .b24-form-btn[type="submit"]
+  ):hover:not(:active, :disabled, [aria-disabled="true"])::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 -2px;
+  }
+}

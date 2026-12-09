@@ -1,0 +1,658 @@
+dialog {
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  width: min(680px,calc(100% - 32px));
+  max-height: 90dvh;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 20px 90px color-mix(in srgb, var(--shade) 27.06%, transparent);
+}
+dialog::backdrop {
+  background: color-mix(in srgb, var(--shade) 65.1%, transparent);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 26px;
+  background: var(--paper);
+  gap: 15px;
+}
+.modal-head>span {
+  font-size: var(--text-15);
+}
+.modal-body {
+  padding: 30px;
+}
+.modal-body h2 {
+  font-size: var(--text-28);
+}
+.modal-body>p {
+  margin-top: 18px;
+}
+.lightbox {
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.lightbox::backdrop {
+  background: color-mix(in srgb, var(--shade) 86%, transparent);
+}
+.lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--line);
+}
+.lightbox .modal-head {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0;
+  background: none;
+}
+.lightbox .lb-nav {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--white) 92%, transparent);
+  color: var(--ink);
+  font: 400 var(--text-20)/1 Arial,sans-serif;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--shade) 25%, transparent);
+  cursor: pointer;
+}
+.lightbox .lb-prev {
+  left: 12px;
+}
+.lightbox .lb-next {
+  right: 12px;
+}
+@media (hover: hover) {
+  .lightbox .lb-nav:hover {
+    background: var(--white);
+  }
+}
+.lightbox .lb-nav:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+.lightbox .lb-nav[hidden] {
+  display: none;
+}
+.lightbox-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+body:has(#product-detail, dialog[open]) .back-top {
+  display: none;
+}
+#quiz .modal-body:has(>.qz-foot:last-child) {
+  padding-bottom: 0;
+}
+#my-systems #ms-title {
+  font-size: var(--text-26);
+  line-height: 1.25;
+  outline: none;
+}
+#my-systems .ms-pics img+img {
+  margin-left: -14px;
+}
+#my-systems .ms-acts button {
+  white-space: nowrap;
+}
+#my-systems .ms-acts .ms-del:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+#my-systems .ms-empty p+p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--text-15);
+}
+#my-systems .ms-head #ms-title {
+  margin: 0;
+  flex: 1 1 auto;
+}
+#my-systems .ms-body .ms-sub {
+  margin-top: 0;
+}
+#my-systems .ms-info {
+  align-self: center;
+}
+@media (hover: hover) {
+  #my-systems .ms-acts .ms-del:hover {
+    color: var(--error);
+    background: var(--paper);
+  }
+}
+#product-dialog #product-detail {
+  margin: 0;
+  padding: 36px;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  #my-systems .ms-acts .ms-buy:hover {
+    background: var(--orange-hover);
+    border-color: var(--orange-hover);
+  }
+}
+#my-systems .ms-acts .ms-buy:active {
+  background: var(--orange-strong);
+  border-color: var(--orange-strong);
+}
+#my-systems .ms-acts .ms-del svg {
+  width: 18px;
+  height: 18px;
+}
+#my-systems {
+  width: min(640px,calc(100% - 32px));
+  max-width: none;
+  max-height: 90dvh;
+  border-radius: 24px;
+  padding: 0;
+}
+#product-dialog {
+  width: min(1064px,calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border-radius: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #product-dialog {
+  transition: transform .2s;
+  }
+}
+#product-dialog:focus {
+  outline: none;
+}
+.ms-quiz-more p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-15);
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  .modal-body {
+    padding: var(--space-24);
+  }
+  .modal-body h2 {
+    font-size: var(--text-25);
+  }
+  .modal-head {
+    padding: 14px 20px;
+  }
+  .sheet-handle span,
+  #product-dialog .pd-handle span {
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+}
+#my-systems .ms-empty .btn {
+  margin-top: var(--space-16);
+}
+#my-systems .ms-pics img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--white);
+}
+#my-systems .ms-info h3 {
+  font-size: var(--text-16);
+  line-height: 1.35;
+}
+#my-systems .ms-line.ms-items {
+  display: grid;
+  gap: 2px;
+}
+#my-systems .ms-acts button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--on-dark-text);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-14);
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  #my-systems .ms-acts button:hover {
+    border-color: var(--ink);
+  }
+}
+#quiz .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-16) var(--space-24) var(--space-24);
+}
+#quiz.qz-sheet .modal-body {
+  padding-bottom: 0;
+  padding-top: 4px;
+}
+#my-systems .ms-acts .ms-del {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+}
+.sheet-handle {
+  display: none;
+}
+#my-systems[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+#my-systems .ms-head {
+  padding: 20px 20px var(--space-8) var(--space-24);
+  background: var(--white);
+}
+#my-systems .ms-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-24) 0;
+}
+#my-systems .ms-sub {
+  margin-top: 4px;
+  font-size: var(--text-15);
+  color: var(--muted);
+}
+#my-systems .ms-list {
+  display: grid;
+  gap: var(--space-12);
+  margin-top: 20px;
+}
+#my-systems .ms-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: var(--space-12) var(--space-16);
+  padding: var(--space-16);
+  border: 1.5px solid var(--soft);
+  border-radius: 16px;
+  background: var(--white);
+}
+#my-systems .ms-pics {
+  display: flex;
+}
+#my-systems .ms-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: 4px;
+  font-size: var(--text-14);
+  color: var(--ink);
+}
+#my-systems .ms-info {
+  padding-right: var(--space-40);
+}
+#my-systems .ms-acts {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--soft);
+}
+#my-systems .ms-empty {
+  margin-top: var(--space-24);
+  padding: 28px 20px;
+  border-radius: 16px;
+  background: var(--paper);
+  text-align: center;
+}
+#my-systems .ms-empty-title {
+  font-size: var(--text-17);
+  font-weight: 700;
+}
+#my-systems .ms-toast {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+  margin: 0 0 var(--space-16);
+  padding: 10px 10px 10px var(--space-16);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: var(--text-14);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 25.1%, transparent);
+}
+#my-systems .ms-undo {
+  min-height: 36px;
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--white) 12.16%, transparent);
+  color: var(--white);
+  font: inherit;
+  font-size: var(--text-14);
+  font-weight: 700;
+  cursor: pointer;
+}
+#product-dialog .pd-handle {
+  display: none;
+}
+#product-dialog .cd-photo-frame {
+  display: contents;
+}
+#product-dialog .catalog-close {
+  top: 24px;
+  right: 24px;
+}
+#product-dialog .cd-specline {
+  display: none;
+}
+@container style(--layout: compact) {
+  #my-systems .ms-acts {
+    gap: 6px;
+  }
+  #my-systems .ms-acts button {
+    padding: 0 4px;
+    font-size: var(--text-12);
+  }
+}
+.ms-quiz-more {
+  margin-top: var(--space-24);
+  padding-top: 20px;
+  border-top: 1px solid var(--soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+}
+.ms-quiz-btn {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--text-15);
+  cursor: pointer;
+}
+.ms-quiz-more {
+  padding-bottom: var(--space-24);
+}
+#my-systems .ms-head {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  min-height: 0;
+}
+#my-systems .ms-body {
+  padding-top: 0;
+}
+@media (min-width: 768px) {
+  #product-dialog .cd-primer {
+    order: 1;
+  }
+  #product-dialog .cd-apply {
+    order: 2;
+  }
+  #product-dialog .has-primer .cd-apply {
+    border-top: 0;
+  }
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  body:has(dialog[open]) #catalog-mobile-actions {
+    display: none;
+  }
+  #product-dialog .cd-head p {
+    display: none;
+  }
+  #product-dialog [data-tone="211"] .cd-head p {
+    display: block;
+  }
+  #product-dialog #product-detail {
+    padding: var(--space-8) var(--space-16) 0;
+  }
+  #product-dialog,
+  #quiz.qz-sheet,#quiz.qz-sheet.has-result {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    max-height: calc(100dvh - 76px);
+    border-radius: 24px 24px 0 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #quiz.qz-sheet,#my-systems {
+    transition: transform .2s;
+    }
+  }
+  #product-dialog .cd-head small {
+    font-size: var(--text-13);
+  }
+  #product-dialog .cd-head h3 {
+    font-size: var(--text-28);
+    margin: 2px 0 0;
+  }
+  #product-dialog .cd-photo-frame .cd-photo {
+    display: block;
+  }
+  #product-dialog .pd-handle,
+  #quiz.qz-sheet .sheet-handle,#dealer-ask .sheet-handle,#my-systems .sheet-handle {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-8);
+    background: var(--white);
+    touch-action: none;
+    cursor: grab;
+  }
+  #product-dialog .pd-handle {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: 24px;
+  }
+  #product-dialog .cd-photo-frame {
+    position: relative;
+    display: block;
+    order: 1;
+  }
+  #product-dialog .catalog-close {
+    top: 12px;
+    right: 12px;
+  }
+  #product-dialog .cd-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-16);
+  }
+  #product-dialog .cd-visual,#product-dialog .cd-info {
+    display: contents;
+  }
+  #product-dialog .cd-photo {
+    order: 1;
+    height: 160px;
+    aspect-ratio: auto;
+    padding: var(--space-12);
+  }
+  #product-dialog .cd-head {
+    order: 2;
+    padding: 0;
+  }
+  #product-dialog .cd-specline {
+    order: 3;
+    display: block;
+    margin: -8px 0 0;
+    font-size: var(--text-14);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  #product-dialog .cd-specs {
+    display: none;
+  }
+  #product-dialog .cd-apply {
+    order: 6;
+    display: block;
+    margin-top: 0;
+    border-top: 0;
+  }
+  #product-dialog .cd-buy {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: var(--space-8);
+  }
+  #product-dialog .cd-buy>.cd-purchase {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    width: 100%;
+  }
+  #product-dialog .cd-buy .cd-save {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+    flex: none;
+  }
+  #product-dialog .catalog-buy-frame {
+    order: 7;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 0 -16px;
+    padding: var(--space-12) var(--space-16) calc(var(--space-12) + env(safe-area-inset-bottom));
+    background: var(--white);
+    border-top: 1px solid var(--soft);
+  }
+  #product-dialog .cd-primer {
+    order: 6;
+    padding: 14px var(--space-16);
+  }
+  #product-dialog .cp-offer {
+    grid-template-columns: 56px minmax(0,1fr);
+  }
+  #product-dialog .cp-offer .cp-pic {
+    width: 56px;
+    height: 56px;
+  }
+  #product-dialog .cp-btns {
+    grid-column: 1/-1;
+    justify-items: stretch;
+  }
+  #product-dialog .cp-no {
+    display: none;
+  }
+  #product-dialog .cp-acts {
+    grid-template-columns: 1fr;
+  }
+}
+#product-dialog #product-detail {
+  border-radius: 0;
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  .ms-quiz-btn {
+    width: 100%;
+  }
+  #quiz .modal-body {
+    padding: var(--space-12) var(--space-16) 20px;
+  }
+  #quiz.qz-sheet .sheet-handle,#dealer-ask .sheet-handle,#my-systems .sheet-handle {
+    flex: none;
+    height: 20px;
+  }
+  #quiz.qz-sheet .qz-head,#my-systems .ms-head {
+    padding-top: 4px;
+  }
+}
+#my-systems .ms-acts .ms-buy {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+@media (min-width: 768px) {
+  #product-dialog .cd-buy {
+    display: flex;
+    justify-content: flex-start;
+    gap: var(--space-8);
+  }
+  #product-dialog .cd-buy .cd-save,#product-dialog .cd-buy>.cd-purchase {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+  }
+}
+#my-systems .ms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  #my-systems #ms-title {
+    font-size: var(--text-22);
+  }
+  #my-systems {
+    width: 100%;
+    margin: auto 0 0;
+    max-height: calc(100dvh - 76px);
+    border-radius: 24px 24px 0 0;
+  }
+  #my-systems .ms-head {
+    padding: var(--space-16) var(--space-12) 0 var(--space-16);
+  }
+  #my-systems .ms-body {
+    padding: 0 var(--space-16) 0;
+  }
+  #my-systems .ms-card {
+    padding: var(--space-12);
+  }
+}

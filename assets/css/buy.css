@@ -1,0 +1,1565 @@
+.marketplace span {
+  display: block;
+  font-size: var(--text-14);
+  margin-top: var(--space-8);
+}
+.marketplace img[src*="market-vi."] {
+  transform: scale(1.3333);
+}
+.marketplace {
+  justify-content: flex-start;
+}
+#dealers {
+  scroll-margin-top: 16px;
+  --divider: var(--on-dark-text);
+  --shop-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 7%, transparent);
+}
+#dealer-count {
+  font: 600 var(--text-17)/1.3 Okta,Arial,sans-serif;
+}
+#dealer-options {
+  position: relative;
+}
+#dealer-map {
+  width: 100%;
+  border: 0;
+  display: block;
+}
+#shop-details p {
+  margin: 0 0 6px;
+}
+#shop-details a {
+  text-underline-offset: 3px;
+}
+#dealer-count {
+  padding: 0;
+  border: 0;
+}
+.dealer-online [aria-disabled] {
+  color: var(--muted);
+}
+.dealer-pin::before {
+  content: "";
+  width: 62%;
+  height: 62%;
+  background: url(dealer-pin.png) center/contain no-repeat;
+}
+.city-field>label {
+  clip-path: inset(50%);
+}
+#dealers .city-entry:focus-within {
+  outline-offset: 1px;
+}
+#dealers .city-entry input {
+  appearance: none;
+  outline: 0;
+  box-shadow: none;
+}
+#dealers .city-entry input::selection {
+  background: var(--soft);
+  color: var(--ink);
+}
+#city-names {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline: 0;
+  z-index: 5;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: auto;
+  max-height: 220px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 9.8%, transparent);
+}
+#all-dealer-cities {
+  padding-inline: 4px;
+}
+#buy .marketplace img {
+  width: 24px;
+  height: 24px;
+}
+#buy .marketplace::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  transform: rotate(-45deg);
+}
+#dealer-map {
+  position: relative;
+}
+#dealer-contact-card {
+  padding: 2px var(--space-16) var(--space-12);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-size: var(--text-15);
+  line-height: 1.45;
+}
+#dealer-phones a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+#dealer-contact-card #hours-table {
+  margin: 4px 0 var(--space-8);
+}
+#dealer-contact-card #hours-status {
+  font-size: var(--text-14);
+  color: var(--muted);
+}
+#buy {
+  background: var(--bg-b);
+  box-shadow: 0 0 0 100vmax var(--bg-b);
+  clip-path: inset(0 -100vmax);
+}
+#buy .gk-head h2::after {
+  content: none;
+}
+#buy #dealer-map {
+  border-radius: 18px;
+  overflow: hidden;
+}
+#buy .city-entry svg {
+  display: none;
+}
+@media (hover: hover) {
+  #buy .city-entry button[type=submit]:hover {
+    background: var(--shade);
+  }
+  #buy #locate-shop:hover {
+    color: var(--ink);
+  }
+}
+#buy #location-status:empty {
+  display: none;
+}
+#buy #all-dealer-cities {
+  flex: none;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-14);
+  font-weight: 400;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  #buy #all-dealer-cities:hover {
+    color: var(--ink);
+  }
+}
+#buy #dealers.gk,
+#buy .buy-panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#buy #dealer-online,#buy #dealer-online.no-match {
+  width: auto;
+  margin: 0;
+  padding: var(--space-16) var(--space-24) 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-size: var(--text-15);
+  line-height: 1.5;
+}
+#buy #dealer-online .dn-order {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+#buy #dealer-online a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  #buy #dealer-online a:hover {
+    color: var(--orange);
+  }
+}
+#buy #dealer-online.emphasis {
+  border-left: 0;
+}
+#dealer-options {
+  padding: 0;
+}
+#buy #dealer-contact-card p {
+  margin: 0;
+  padding: 3px 0;
+}
+#buy #dealer-contact-card p a {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+}
+#buy #dealer-contact-card a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+#buy #dealer-contact-card a[href^="tel:"] {
+  font-weight: 600;
+}
+@media (hover: hover) {
+  #buy #dealer-contact-card a:hover {
+    color: var(--orange);
+  }
+}
+#buy .dealer-browser {
+  position: static;
+  top: auto;
+  align-self: start;
+  height: 600px;
+}
+#buy .has-shop #dealer-map {
+  position: relative;
+  top: auto;
+}
+#buy #dealer-map {
+  height: 100%;
+}
+#buy .city-entry:focus-within {
+  outline: 0;
+}
+#buy .city-entry input:focus {
+  border-color: var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+#buy .city-entry button[type=submit]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+#dealer-options section {
+  display: grid;
+  gap: var(--space-16);
+}
+.ft-markets [data-market-link="vi"] img {
+  transform: scale(1.3333);
+}
+#dealer-ask #da-step {
+  color: var(--orange-strong);
+  font-size: var(--text-13);
+  font-weight: 700;
+}
+#dealer-ask #da-title {
+  font-size: var(--text-26);
+  line-height: 1.25;
+  outline: none;
+}
+#dealer-ask textarea {
+  width: 100%;
+  min-height: 168px;
+  padding: var(--space-12) 50px var(--space-12) 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-16);
+  line-height: 1.5;
+  resize: vertical;
+}
+#buy .dealer-scroll .gk-note span::before {
+  content: "i";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  color: var(--muted);
+  font: 600 var(--text-11)/1 Okta,Arial,sans-serif;
+}
+#buy .dc-phone svg,#buy .dc-row svg {
+  flex: none;
+  color: var(--muted);
+}
+#buy .dealer-card #dealer-contact-card > * {
+  order: 3;
+}
+#buy #dealer-contact-card #hours-status {
+  order: 1;
+}
+#buy #dealer-contact-card #hours-table {
+  order: 2;
+}
+#buy #dealer-contact-card #shop-details {
+  order: 3;
+}
+#buy #dealer-contact-card #dealer-phones {
+  order: 4;
+  margin-top: var(--space-12);
+}
+#buy #dealer-contact-card #shop-request {
+  order: 5;
+}
+#buy #dealer-contact-card .dc-route {
+  order: 6;
+}
+#buy #dealer-contact-card #shop-details:empty {
+  display: none;
+}
+#buy #dealer-contact-card p.dc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  min-height: 32px;
+}
+#buy #dealer-contact-card p.dc-row a[href^="tel:"] {
+  font-weight: 600;
+}
+#buy #dealer-contact-card #dealer-phones a.dc-call,
+#buy #shop-request {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-16);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: var(--text-15);
+  text-decoration: none;
+}
+#buy #dealer-contact-card #dealer-phones a.dc-call {
+  gap: var(--space-8);
+  background: var(--ink);
+  color: var(--white);
+}
+@media (hover: hover) {
+  #buy #dealer-contact-card #dealer-phones a.dc-call:hover {
+    background: var(--on-dark);
+    color: var(--white);
+  }
+}
+#buy #dealer-contact-card #dealer-phones a.dc-call svg {
+  color: var(--white);
+}
+#buy #shop-request {
+  margin-top: var(--space-8);
+  border: 1.5px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+}
+#buy #dealer-contact-card a.dc-route {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  margin-top: var(--space-8);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--text-14);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  #buy #dealer-contact-card a.dc-route:hover {
+    background: none;
+    color: var(--ink);
+  }
+}
+#buy .gk-head p.section-eyebrow {
+  margin: 0 0 var(--space-16);
+  color: var(--orange);
+  font-size: var(--text-14);
+  line-height: 1.6;
+  max-width: none;
+}
+#dealer-map {
+  isolation: isolate;
+  background: var(--soft);
+  grid-area: map;
+}
+#dealer-ask .da-online+.da-part+.da-city {
+  margin-top: 0;
+}
+@container style(--layout: compact) {
+  .marketplace>div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .marketplace strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  #dealers #locate-shop {
+    justify-self: start;
+  }
+  #dealers .city-entry button[type=submit] {
+    padding-inline: var(--space-12);
+  }
+}
+.marketplace img {
+  object-fit: contain;
+  flex: none;
+}
+.dealer-tools label {
+  display: block;
+  font: 400 var(--text-14)/1.4 Okta,Arial,sans-serif;
+  margin-bottom: 5px;
+}
+.city-entry svg {
+  margin-left: var(--space-12);
+  flex: none;
+}
+.city-entry input {
+  width: 100%;
+}
+.dealer-pin b {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: var(--ink);
+  color: var(--white);
+  padding: 1px 4px;
+  min-width: 19px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  text-align: center;
+  font: 600 var(--text-12)/17px Arial,sans-serif;
+}
+#dealer-map .dealer-pin.selected {
+  border: 2.5px solid var(--orange);
+}
+@media (min-width: 768px) {
+  #buy .has-shop #dealer-map {
+    align-self: start;
+  }
+  #buy .gk-shops:has(>.dealer-sidebar[hidden])::after {
+    content: "";
+    grid-column: 1;
+    height: 24px;
+    background: var(--white);
+    border-radius: 0 0 18px 18px;
+  }
+  #buy #dealers .gk-shops>.dealer-sidebar {
+    grid-row: 10;
+    align-self: stretch;
+    padding-bottom: var(--space-24);
+    border-radius: 0 0 18px 18px;
+  }
+  #buy #dealer-map {
+    min-height: 0;
+  }
+  #dealer-options section {
+    gap: var(--space-24);
+  }
+}
+.dealer-tools #locate-shop {
+  margin: 0;
+}
+.dealer-online.emphasis {
+  font-weight: 700;
+  border-left: 3px solid var(--orange);
+  padding-left: 10px;
+}
+#dealer-map .dealer-pin.cluster,#dealer-map .dealer-pin.selected {
+  width: 40px;
+  height: 40px;
+}
+#dealers .city-entry button[type=submit],#dealers #locate-shop {
+  border-radius: 10px;
+  transform: none;
+}
+#dealers #locate-shop {
+  justify-content: center;
+}
+#buy .marketplace strong {
+  display: flex;
+  align-items: center;
+  font: 600 var(--text-16)/24px Okta,Arial,sans-serif;
+  gap: var(--space-12);
+  flex-wrap: nowrap;
+}
+#buy .gk-head p {
+  margin: var(--space-16) 0 0;
+  color: var(--muted);
+  font-size: var(--text-18);
+  line-height: 1.5;
+}
+#buy #locate-shop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: var(--space-8);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-14);
+  cursor: pointer;
+}
+#buy .dealer-city-head h4 {
+  margin: 0;
+  font-size: var(--text-15);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+#buy .dealer-card {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+@media (hover: hover) {
+  #buy .dealer-card:hover {
+    border-color: var(--on-dark-text);
+  }
+}
+#buy .dealer-card:has(>[aria-expanded=true]) {
+  border-color: var(--ink);
+}
+#buy .dealer-card:has(>[aria-expanded=true]) .dc-phone {
+  display: none;
+}
+#buy .dealer-card .dealer-map-jump {
+  display: none;
+}
+#dealer-options .dealer-choice {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 44px 0 var(--space-16);
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font: 600 var(--text-16)/1.35 Okta,Arial,sans-serif;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#dealer-options .dealer-choice:where([aria-expanded=true]) {
+  padding-bottom: 2px;
+}
+#dealer-options .dealer-choice:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+#dealer-options .dealer-choice :is(span,small) {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+#dealer-options .dealer-choice span {
+  margin-top: var(--space-8);
+  line-height: 1.3;
+  font-size: var(--text-14);
+}
+#dealer-options .dealer-choice small {
+  margin-top: 3px;
+  font-size: var(--text-12);
+}
+#dealer-options .dealer-choice .brand-type {
+  margin: 0 0 4px;
+  color: var(--orange);
+  font-weight: 600;
+}
+#dealer-options .dealer-choice::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 22px;
+  color: var(--muted);
+  transform: rotate(90deg);
+}
+#dealer-options .dealer-choice[aria-expanded=true]::after {
+  transform: rotate(-90deg);
+  border-color: var(--line-strong);
+  color: var(--orange);
+}
+#buy .dc-phone {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  font-size: var(--text-15);
+  font-weight: 700;
+  gap: var(--space-8);
+  margin: var(--space-12) var(--space-16) 14px;
+  min-height: 24px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  #buy .dc-phone:hover {
+    color: var(--orange);
+  }
+}
+#buy .dealer-card #dealer-contact-card {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-16) var(--space-16) 0;
+  padding: var(--space-16) 0;
+  border-top: 1px solid var(--soft);
+}
+#buy #dealer-options .dealer-choice[aria-expanded=true]+#dealer-contact-card {
+  margin: 0 -12px 4px;
+  padding: 4px var(--space-12) 14px;
+  border: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--bg-a);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #buy .dealer-card {
+    transition: border-color .15s;
+  }
+  #dealer-options .dealer-choice::after {
+    transition: transform .2s;
+  }
+}
+@media (min-width: 768px) {
+  #dealer-options .dealer-choice {
+    padding: var(--space-24) 48px 0 var(--space-24);
+  }
+  #buy .dealer-card #dealer-contact-card {
+    margin: var(--space-16) var(--space-24) 0;
+    padding: var(--space-16) 0 var(--space-24);
+  }
+  #buy .dc-phone {
+    margin: var(--space-12) var(--space-24) 22px;
+  }
+}
+#buy #dealer-contact-card .dealer-map-jump {
+  margin: var(--space-8) 0 0;
+  min-height: 36px;
+}
+#buy .gk-note span {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-selected);
+  color: var(--orange-strong);
+  font-size: var(--text-13);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+#buy .dealer-scroll>.gk-note+#dealer-options {
+  margin-top: var(--space-16);
+}
+@media (hover: hover) {
+  #buy #shop-request:hover {
+    background: var(--soft);
+  }
+}
+.dealer-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.dealer-scroll {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+#dealer-options .brand-type {
+  display: block;
+  font: 600 var(--text-12)/1.4 Okta,Arial,sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 0 0 5px;
+}
+#dealer-map .dealer-pin {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  transform: translate(-50%,-50%);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+#dealer-map iframe,#dealer-map .ymap,
+#dealer-ask .da-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#dealers .city-field {
+  position: relative;
+  width: auto;
+  min-width: 0;
+}
+#city-names [role=option] {
+  padding: var(--space-12) var(--space-16);
+  cursor: pointer;
+  color: var(--ink);
+}
+#city-names [aria-selected=true] {
+  background: var(--soft);
+}
+@media (hover: hover) {
+  #city-names [role=option]:hover {
+    background: var(--soft);
+  }
+}
+#dealers .dealer-sidebar {
+  overflow: visible;
+}
+#dealers .brand-type,#dealer-options .brand-type {
+  color: var(--ink);
+}
+#buy .marketplace:focus-visible {
+  background: var(--paper);
+  border-color: var(--muted);
+}
+@media (hover: hover) {
+  #buy .marketplace:hover {
+    background: var(--paper);
+    border-color: var(--muted);
+  }
+}
+#buy .city-field label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+#buy .city-entry input {
+  min-height: 48px;
+  padding: 0 48px 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-15);
+}
+#buy .city-entry button[type=submit],
+#dealer-ask .da-find {
+  flex: none;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--white);
+  font: inherit;
+  font-size: var(--text-15);
+  font-weight: 600;
+  cursor: pointer;
+}
+.dealer-sidebar {
+  grid-area: list;
+}
+.dealer-city-head {
+  margin-top: 20px;
+}
+.dealer-online {
+  font: 400 var(--text-14)/1.5 Okta,Arial,sans-serif;
+  color: var(--muted);
+  margin: var(--space-8) 0;
+}
+#buy .marketplaces {
+  width: 100%;
+  max-width: 560px;
+}
+#buy .marketplace {
+  color: var(--ink);
+  text-decoration: none;
+  text-align: start;
+  border-radius: 12px;
+  height: auto;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 16px;
+  align-items: center;
+  min-height: 52px;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.dealer-map-jump {
+  display: none;
+}
+#buy .gk-head {
+  margin: 0 0 var(--space-32);
+}
+#dealer-ask {
+  width: min(720px,calc(100% - 32px));
+  max-width: none;
+  max-height: 90dvh;
+  border-radius: 24px;
+  padding: 0;
+}
+@media (pointer:coarse) {
+  #dealer-map .ymap,#dealer-map .ymap [class*="-events-pane"] {
+    touch-action: none;
+  }
+}
+#buy.buy {
+  padding-block: 64px var(--space-32);
+}
+#buy .gk {
+  display: grid;
+  grid-template-columns: minmax(320px,380px) minmax(0,1fr);
+  grid-template-rows: repeat(9,auto) 1fr;
+  column-gap: var(--space-24);
+  row-gap: 0;
+  align-items: start;
+}
+#buy .gk-market {
+  grid-column: 1;
+  margin: 0 0 var(--space-16);
+  padding: var(--space-8) var(--space-24);
+  border-radius: 18px;
+  background: var(--white);
+}
+#buy .gk-market .marketplaces {
+  display: block;
+  margin: 0;
+}
+#buy .gk-market .marketplace {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: var(--space-12) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  text-decoration: none;
+}
+#buy .gk-market .marketplace:not([hidden])~.marketplace:not([hidden]) {
+  border-top: 1px solid var(--soft);
+}
+#buy .gk-market .mk-set::after {
+  display: none;
+}
+@media (hover: hover) {
+  #buy .gk-market .mk-set:hover strong {
+    color: inherit;
+  }
+  #buy .gk-market .mk-pills a:hover {
+    border-color: var(--ink);
+  }
+}
+@media (hover: hover) {
+  #buy .gk-market .marketplace:hover strong {
+    color: var(--orange);
+  }
+}
+#buy .gk-market .marketplace:focus-visible,
+#buy .gk-market .mk-pills a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+#buy .gk-market .marketplace:focus-visible {
+  border-radius: 8px;
+}
+#buy .gk-market .marketplace>div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-12);
+  align-items: center;
+  flex: 1;
+}
+#buy .gk-market .marketplace strong {
+  display: contents;
+  font-size: var(--text-16);
+  line-height: 20px;
+  font-weight: 600;
+}
+#buy .gk-market .marketplace strong>img {
+  grid-row: 1/3;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+}
+#buy .gk-market .mk-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-8);
+}
+#buy .gk-market .mk-sub {
+  grid-column: 2;
+  margin-top: 4px;
+  line-height: 16px;
+  color: var(--muted);
+  font-size: var(--text-13);
+  font-weight: 400;
+}
+#buy .gk-market .mk-pills a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border: 1.5px solid var(--on-dark-text);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: 600 var(--text-13)/1.2 Okta,Arial,sans-serif;
+  text-decoration: none;
+}
+#buy .gk-market .mk-pills .icon-arrow {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+#buy .gk-shops {
+  display: contents;
+}
+#buy .gk-shops-title {
+  padding-top: var(--space-24);
+  padding-bottom: var(--space-16);
+  border-radius: 18px 18px 0 0;
+  font-size: var(--text-18);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+#buy .gk-note {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-24);
+  border-radius: 0 0 18px 18px;
+  line-height: 1.5;
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+#buy .dealer-browser {
+  grid-column: 2;
+  grid-row: 1/-1;
+  display: block;
+  margin: 0;
+}
+#buy .dealer-tools {
+  display: block;
+  margin: 0;
+}
+#buy .city-entry {
+  display: flex;
+  gap: var(--space-8);
+  align-items: stretch;
+}
+#buy .dealer-sidebar {
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--white);
+}
+#buy .dealer-city-head {
+  padding-top: var(--space-16);
+}
+#buy .dealer-map-jump {
+  color: var(--ink);
+  font-weight: 600;
+}
+#buy .gk-shops>*:not(.dealer-browser) {
+  grid-column: 1;
+  margin: 0;
+  padding-inline: var(--space-24);
+  background: var(--white);
+}
+#buy .city-entry {
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#buy .dealer-city-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding-bottom: var(--space-8);
+}
+#buy .gk-shops>.dealer-sidebar {
+  grid-area: auto;
+  grid-column: 1;
+}
+#buy.buy {
+  padding-bottom: 64px;
+}
+@media (min-width: 768px) {
+  #buy .dealer-browser {
+    min-height: 0;
+  }
+}
+#buy .dc-route {
+  border-radius: 10px;
+}
+#buy .gk-note {
+  color: var(--ink);
+}
+@media (hover: hover) {
+  #dealer-ask .da-back:hover {
+    background: var(--paper);
+  }
+}
+.da-req small {
+  display: block;
+  font-size: var(--text-13);
+  color: var(--muted);
+}
+.da-req strong {
+  display: block;
+  font-size: var(--text-15);
+  line-height: 1.4;
+}
+.da-city-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-16);
+}
+.da-city-row input:focus,
+#dealer-ask textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+.da-city-tools button {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-14);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.da-switch button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-14);
+  font-weight: 600;
+  cursor: pointer;
+}
+.da-switch button[aria-pressed=true] {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 14.9%, transparent);
+}
+#dealer-ask .da-card h3 {
+  font-size: var(--text-17);
+  line-height: 1.35;
+}
+@media (hover: hover) {
+  #dealer-ask .da-pick:hover {
+    background: var(--ink);
+    color: var(--white);
+  }
+}
+.da-contacts a {
+  color: var(--ink);
+  font-weight: 600;
+}
+.da-contacts p {
+  margin: 0;
+  line-height: 1.5;
+}
+#dealer-ask .da-copy:focus-visible {
+  color: var(--ink);
+  background: var(--paper);
+}
+@media (hover: hover) {
+  #dealer-ask .da-copy:hover {
+    color: var(--ink);
+    background: var(--paper);
+  }
+}
+#buy .buy-focus img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 3px;
+}
+#buy .buy-focus b {
+  font-weight: 700;
+}
+#buy .dealer-scroll .gk-note span {
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-start;
+  padding: 10px var(--space-12);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: var(--text-14);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+}
+#dealer-ask[open] {
+  display: flex;
+  flex-direction: column;
+}
+#dealer-ask .da-text-wrap {
+  position: relative;
+}
+#dealer-ask .da-back {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-30);
+  line-height: 1;
+  padding-bottom: 4px;
+}
+#dealer-ask .da-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-8) var(--space-24) var(--space-24);
+}
+.da-req {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  border-radius: 14px;
+  background: var(--surface-selected);
+}
+#dealer-ask .da-city {
+  margin-top: var(--space-24);
+}
+#dealer-ask .da-label {
+  display: block;
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-14);
+  font-weight: 600;
+  color: var(--ink);
+}
+.da-city-row {
+  display: flex;
+  gap: var(--space-8);
+}
+.da-city-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 4px;
+}
+.da-status {
+  font-size: var(--text-13);
+  color: var(--muted);
+}
+.da-none {
+  margin-top: var(--space-16);
+  padding: var(--space-16);
+  border-radius: 14px;
+  background: var(--bg-a,var(--paper));
+  font-size: var(--text-15);
+}
+.da-markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+.da-switch {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: var(--space-24);
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-a,var(--paper));
+}
+#dealer-ask .da-count {
+  margin-top: var(--space-16);
+  font-size: var(--text-15);
+  font-weight: 700;
+}
+#dealer-ask .da-map {
+  height: 320px;
+  margin-top: var(--space-12);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.da-list {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+#dealer-ask .da-card {
+  padding: 14px var(--space-16);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+#dealer-ask .da-brand {
+  display: block;
+  font-size: var(--text-12);
+  font-weight: 700;
+  color: var(--orange-strong);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+#dealer-ask .da-addr {
+  margin-top: 4px;
+  font-size: var(--text-14);
+  color: var(--muted);
+}
+.da-hours {
+  margin-top: 2px;
+  font-size: var(--text-13);
+  color: var(--muted);
+}
+.da-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+#dealer-ask .da-phone {
+  font-size: var(--text-15);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+#dealer-ask .da-pick {
+  min-height: 44px;
+  padding: 0 var(--space-16);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-14);
+  font-weight: 700;
+  cursor: pointer;
+}
+#dealer-ask .da-note {
+  margin-top: var(--space-16);
+  font-size: var(--text-13);
+  color: var(--orange-strong);
+  font-weight: 600;
+}
+.da-contacts {
+  display: grid;
+  gap: 4px;
+  margin-top: var(--space-12);
+  padding: 14px var(--space-16);
+  border-radius: 14px;
+  background: var(--bg-a,var(--paper));
+  font-size: var(--text-15);
+}
+#dealer-ask .da-text-label {
+  margin-top: var(--space-16);
+}
+.da-send {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin-top: var(--space-12);
+  flex-wrap: wrap;
+}
+#dealer-ask .da-copy {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.da-copied {
+  font-size: var(--text-14);
+  font-weight: 600;
+  color: var(--success);
+}
+#dealer-ask[open] {
+  overflow: clip;
+}
+#dealer-ask .da-head {
+  position: relative;
+  z-index: 2;
+}
+.da-saved {
+  margin-top: 10px;
+  padding: var(--space-8) var(--space-12);
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: var(--text-13);
+  color: var(--ink);
+}
+.da-saved .fav-ico {
+  color: var(--orange-strong);
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  @media (prefers-reduced-motion: no-preference) {
+    #dealer-ask {
+    transition: transform .2s;
+    }
+  }
+}
+.da-part {
+  margin: var(--space-24) 0 var(--space-8);
+  font-size: var(--text-16);
+  line-height: 1.35;
+  font-weight: 700;
+}
+#dealer-ask .da-online-name {
+  font-size: var(--text-14);
+  color: var(--muted);
+}
+#dealer-ask .da-head {
+  padding-bottom: var(--space-12);
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  .marketplace {
+    min-width: 0;
+  }
+  #buy #dealer-online,#buy #dealer-online.no-match {
+    padding: var(--space-16) 0 0;
+    background: none;
+  }
+  #buy .gk-shops .dealer-sidebar {
+    margin-top: var(--space-12);
+  }
+  #buy .dealer-browser {
+    height: auto;
+  }
+  #buy #dealer-map {
+    min-height: 0;
+    height: 300px;
+  }
+  #dealer-ask #da-title {
+    font-size: var(--text-22);
+  }
+  #buy .gk-head p {
+    font-size: var(--text-16);
+  }
+  .da-switch button {
+    flex: 1;
+  }
+  .dealer-map-jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-inline-start: var(--space-8);
+    font-size: var(--text-14);
+  }
+  #dealer-ask {
+    width: 100%;
+    margin: auto 0 0;
+    max-height: calc(100dvh - 76px);
+    border-radius: 24px 24px 0 0;
+  }
+  #buy .gk {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: none;
+  }
+  #buy .gk-shops-title {
+    padding-top: 0;
+  }
+  #buy .gk-note {
+    padding-bottom: 0;
+  }
+  #buy .dealer-browser {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 0;
+    margin-top: var(--space-16);
+  }
+  #buy.buy {
+    padding-top: 48px;
+  }
+  #buy .gk-head {
+    margin-bottom: var(--space-24);
+  }
+  #buy .gk-market {
+    padding: 4px var(--space-16);
+  }
+  #buy .gk-shops {
+    display: block;
+    border-radius: 18px;
+    background: var(--white);
+    padding: var(--space-16);
+  }
+  #buy .gk-shops>*:not(.dealer-browser) {
+    padding-inline: 0;
+    background: none;
+  }
+  #buy .gk-shops>.dealer-sidebar {
+    grid-column: auto;
+  }
+  #buy.buy {
+    padding-bottom: 48px;
+  }
+  .da-switch {
+    order: -1;
+    display: flex;
+    margin-top: var(--space-16);
+  }
+  #dealer-ask .da-head {
+    padding: var(--space-16) var(--space-12) 0 var(--space-16);
+  }
+  #dealer-ask .da-body {
+    padding: var(--space-8) var(--space-16) calc(20px + env(safe-area-inset-bottom));
+  }
+  #dealer-ask .da-map {
+    height: 260px;
+  }
+  #dealer-ask .da-head {
+    padding-top: 4px;
+  }
+}
+.da-saved .fav-ico {
+  display: inline-block;
+  vertical-align: -3px;
+}
+#buy .dealer-scroll .gk-note {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+#dealer-ask .da-online,
+#dealer-ask .da-online-row {
+  display: grid;
+  gap: var(--space-8);
+}
+#dealer-ask .da-online-row+.da-online-row {
+  margin-top: var(--space-8);
+}
+#dealer-ask .da-online .da-part {
+  margin-bottom: 0;
+}
+#dealer-ask .da-online-links {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--space-8);
+}
+#dealer-ask .qz-shop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border-radius: 10px;
+  font-size: var(--text-14);
+  text-decoration: none;
+  min-height: 40px;
+  padding: 6px var(--space-12) 6px var(--space-8);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+#dealer-ask .qz-shop img {
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+}
+#dealer-ask .da-online-links .qz-shop {
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  padding: 0 var(--space-12);
+  border-radius: 12px;
+  color: var(--white);
+  font-weight: 700;
+}
+#dealer-ask .da-online-links .qz-shop img {
+  display: none;
+}
+#dealer-ask .da-online-links .qz-shop::after {
+  content: "";
+  transform: rotate(-45deg);
+}
+#dealer-ask .da-online-links a[href*="ozon.ru"] {
+  background: var(--ozon);
+}
+@media (hover: hover) {
+  #dealer-ask .da-online-links a[href*="ozon.ru"]:hover {
+    background: var(--ozon-hover);
+  }
+}
+#dealer-ask .da-online-links a[href*="vseinstrumenti.ru"] {
+  background: var(--vseinstrumenti);
+}
+@media (hover: hover) {
+  #dealer-ask .da-online-links a[href*="vseinstrumenti.ru"]:hover {
+    background: var(--vseinstrumenti-hover);
+  }
+}
+#buy .buy-focus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+  padding: 6px 6px 6px var(--space-8);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: var(--text-16);
+  line-height: 1.35;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--orange) 34.9%, transparent);
+}
+.city-input {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.city-input input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.city-input .city-clear {
+  position: absolute;
+  inset-block: 0;
+  right: 2px;
+  margin-block: auto;
+}

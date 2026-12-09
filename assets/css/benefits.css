@@ -1,0 +1,458 @@
+.benefits {
+  background: var(--soft);
+}
+#benefit-docs ul {
+  display: grid;
+  list-style: none;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+}
+#benefit-docs li+li {
+  border-top: 1px solid var(--line);
+}
+#benefit-docs li a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-8) 0;
+  text-wrap: balance;
+}
+#benefit-docs .modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+#benefit-docs .doc-tiles li {
+  border: 0;
+}
+#benefits .bnf-swatches li::before {
+  content: none;
+}
+#benefits .bnf-photo a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,color-mix(in srgb, var(--shade) 0%, transparent) 45%,color-mix(in srgb, var(--shade) 78%, transparent));
+}
+#benefits {
+  --section-space: clamp(48px,6vw,var(--space-85));
+  background: var(--bg-b);
+  box-shadow: 0 0 0 100vmax var(--bg-b);
+  clip-path: inset(0 -100vmax);
+}
+#benefit-docs .docs-lead {
+  margin: var(--space-8) 0 0;
+  font-size: var(--text-16);
+  line-height: 1.5;
+  color: var(--muted);
+}
+#benefit-docs .docs-group {
+  margin-top: var(--space-24);
+}
+#benefit-docs .doc-tiles {
+  margin: var(--space-8) 0 0;
+  grid-template-columns: minmax(0,1fr);
+}
+#benefit-docs .docs-group h3 {
+  margin: 0;
+  font-size: var(--text-18);
+  line-height: 1.3;
+}
+#benefit-docs .doc-tiles .doc-tile {
+  padding: var(--space-8) var(--space-12);
+  min-height: 56px;
+}
+#benefits #benefit-docs-open {
+  white-space: nowrap;
+  padding-inline: var(--space-16);
+}
+#benefits .bnf-big sup {
+  font: 600 .5em/1 Okta,sans-serif;
+  vertical-align: top;
+}
+#benefits .bnf-card h3 {
+  margin: 0;
+  font-size: var(--text-20);
+  line-height: 1.3;
+  color: var(--ink);
+}
+#benefits .bnf-swatches li {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-13);
+  line-height: 1.2;
+  text-align: center;
+}
+#benefits .bnf-swatches i {
+  display: block;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+}
+#benefits .bnf-photo a {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: var(--ink);
+  cursor: pointer;
+}
+#benefits .bnf-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#benefits .section-eyebrow {
+  margin: 0 0 var(--space-16);
+}
+@media (hover: hover) {
+  #benefits .bnf-link:hover,#benefits #benefit-docs-open.bnf-link:hover {
+    color: var(--orange);
+  }
+}
+#benefits .bnf-link:focus-visible,#benefits .bnf-photo a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+#benefits .bnf-photo .bnf-caption {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1;
+  color: var(--white);
+  font-size: var(--text-16);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+}
+#benefits.bnf {
+  container-type: inline-size;
+  padding-block: 64px;
+}
+#benefits .bnf-grid {
+  margin-top: var(--space-32);
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--space-24);
+}
+#benefits .bnf-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-24);
+  border-radius: 18px;
+  background: var(--white);
+}
+#benefits .bnf-big {
+  margin: 0 0 var(--space-8);
+  font: 500 clamp(var(--text-28),2.6vw,var(--text-38))/1.15 Unbounded,Arial,sans-serif;
+  letter-spacing: -.03em;
+  color: var(--orange);
+  white-space: nowrap;
+}
+@container style(--layout: tablet) {
+  #benefits .bnf-big {
+    font-family: Okta,Arial,sans-serif;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+}
+#benefits .bnf-text {
+  margin: var(--space-8) 0 0;
+  color: var(--muted);
+  font-size: var(--text-16);
+  line-height: 1.5;
+}
+#benefits .bnf-link,#benefits #benefit-docs-open.bnf-link {
+  align-self: flex-start;
+  min-height: 0;
+  margin-top: auto;
+  padding: var(--space-16) 0 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-16);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+#benefits .bnf-swatches {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--space-8);
+  margin: 0 0 var(--space-16);
+  padding: 0;
+  list-style: none;
+}
+#benefits .sw-gloss {
+  background: var(--finish);
+}
+#benefits .sw-satin {
+  background: var(--finish);
+}
+#benefits .sw-matte {
+  background: var(--finish);
+}
+#benefits .sw-hammer {
+  background: var(--finish);
+  background-blend-mode: multiply;
+}
+#benefits .bnf-photo {
+  margin: 0;
+  min-width: 0;
+}
+#benefits .bnf-tag {
+  position: absolute;
+  left: 24px;
+  bottom: 56px;
+  z-index: 1;
+  padding: 6px var(--space-12);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: var(--text-13);
+  font-weight: 600;
+  line-height: 1.2;
+}
+#benefits .bnf-note {
+  margin: var(--space-16) 0 0;
+  color: var(--muted);
+  font-size: var(--text-13);
+  line-height: 1.5;
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  #benefits.bnf {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  #benefit-docs .docs-group {
+    margin-top: var(--space-16);
+  }
+  #benefits .bnf-num h3 {
+    line-height: 1.35;
+  }
+  #benefits .bnf-card h3 {
+    font-size: var(--text-18);
+  }
+  #benefits .bnf-num .bnf-text {
+    display: none;
+  }
+  #benefits .bnf-num .bnf-big {
+    font-size: clamp(var(--text-18),6.4cqi,var(--text-24));
+  }
+  #benefits .bnf-card:not(.bnf-num) {
+    grid-column: 1/-1;
+  }
+  #benefits .bnf-grid {
+    margin-top: var(--space-24);
+    gap: var(--space-16);
+  }
+  #benefits .bnf-card {
+    padding: var(--space-16);
+  }
+  #benefits .bnf-big {
+    font: 700 var(--text-28)/1.15 Okta,Arial,sans-serif;
+    letter-spacing: -.01em;
+  }
+  #benefits .bnf-photo {
+    display: none;
+  }
+}
+@container (max-width:911px) {
+  #benefits .bnf-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@container (max-width:339px) {
+  #benefits .bnf-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+  #benefits .bnf-num .bnf-big {
+    font-size: var(--text-28);
+  }
+}
+
+/* Сводка испытаний, открываемая из блока преимуществ. */
+#benefit-docs.docs-preview {
+  width: min(920px, calc(100% - var(--space-32)));
+  --docs-inset: var(--space-16);
+}
+.docs-preview .modal-body {
+  padding: var(--space-8) var(--docs-inset) var(--space-24);
+}
+.docs-preview .modal-head {
+  padding: var(--space-16) var(--docs-inset);
+  background: var(--white);
+}
+#docs-selection .docs-group {
+  margin: 0;
+}
+#docs-selection .docs-group + .docs-group {
+  margin-top: var(--space-8);
+}
+#docs-selection .docs-group[open] + .docs-group {
+  margin-top: var(--space-24);
+}
+#docs-selection summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: 52px;
+  padding: var(--space-8) var(--space-16);
+  border-radius: 12px;
+  background: var(--soft);
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--text-18);
+  font-weight: 700;
+  line-height: 1.3;
+}
+#docs-selection details[open] > summary {
+  background: var(--ink);
+  color: var(--white);
+}
+#docs-selection summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+#docs-selection summary::-webkit-details-marker {
+  display: none;
+}
+#docs-selection summary::after {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(currentColor,currentColor) center / 14px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) center / 2px 14px no-repeat var(--white);
+}
+#docs-selection details[open] > summary::after {
+  background-color: var(--on-dark);
+  background-size: 14px 2px, 0 0;
+}
+#docs-selection .docs-lead {
+  margin: var(--space-16) var(--space-16) var(--space-12);
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+.protocol-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 var(--space-8);
+  text-align: start;
+  font-size: var(--text-16);
+  line-height: 1.45;
+}
+.protocol-table th {
+  text-align: start;
+}
+.protocol-table tbody th {
+  font-weight: 700;
+  line-height: 1.3;
+}
+.protocol-table small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--text-14);
+  font-weight: 400;
+}
+.protocol-pdf {
+  justify-content: center;
+  min-height: 44px;
+  min-width: 68px;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  background: var(--white);
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+.protocol-pdf svg {
+  flex: none;
+  color: var(--orange);
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  .protocol-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .protocol-table, .protocol-table tbody {
+    display: block;
+  }
+  .protocol-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: var(--space-8) var(--space-12);
+    align-items: start;
+    padding: var(--space-12);
+    border-radius: 12px;
+    background: var(--paper);
+  }
+  .protocol-table tr + tr {
+    margin-top: var(--space-8);
+  }
+  .protocol-table tbody th {
+    align-self: center;
+  }
+  .protocol-table tbody td:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .protocol-table tbody td:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (min-width: 768px) {
+  #benefit-docs.docs-preview {
+    --docs-inset: var(--space-32);
+  }
+  #docs-selection summary {
+    font-size: var(--text-20);
+  }
+  #docs-selection .doc-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .protocol-table :is(th,td) {
+    padding: var(--space-16);
+    vertical-align: top;
+  }
+  .protocol-table thead th {
+    padding-block: 0;
+    color: var(--muted);
+    font-size: var(--text-13);
+    font-weight: 600;
+  }
+  .protocol-table tbody :is(th,td) {
+    background: var(--paper);
+  }
+  .protocol-table tbody td:last-child {
+    border-radius: 0 12px 12px 0;
+  }
+  .protocol-table tbody th {
+    width: 34%;
+    border-radius: 12px 0 0 12px;
+  }
+  .protocol-table tr > :last-child {
+    width: 1%;
+    text-align: end;
+    vertical-align: middle;
+  }
+}

@@ -1,0 +1,202 @@
+@font-face {
+  font-family: Okta;
+  src: url(OktaNeue-Regular.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Okta;
+  src: url(OktaNeue-SemiBold.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 600;
+}
+@font-face {
+  font-family: Okta;
+  src: url(OktaNeue-Bold.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 700;
+}
+@font-face {
+  font-family: Unbounded;
+  src: url(Unbounded-Medium.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 500;
+}
+@font-face {
+  font-family: Unbounded;
+  src: url(Unbounded-Bold.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 700;
+}
+:root {
+  --radius: 18px;
+  --icon-arrow: url("icons/arrow.svg");
+  --icon-chevron: url("icons/chevron.svg");
+  --icon-check: url("icons/check.svg");
+}
+* {
+  box-sizing: border-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font: var(--text-17)/1.55 Okta,Arial,sans-serif;
+  font-synthesis: none;
+}
+button,input,select {
+  font: inherit;
+}
+button,a,input,select {
+  touch-action: manipulation;
+}
+button,a {
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+h1,h2,h3,p {
+  margin: 0;
+}
+h1,h2 {
+  font-family: Unbounded,Arial,sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+h1 {
+  font-size: clamp(var(--text-44),5.6vw,var(--text-80));
+}
+h2 {
+  font-size: clamp(var(--text-27),2.7vw,var(--text-40));
+}
+h3 {
+  font-size: var(--text-22);
+  line-height: 1.25;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a,button {
+  transition: background-color .2s, color .2s, border-color .2s;
+  }
+}
+[hidden] {
+  /* stylelint-disable-next-line declaration-no-important -- Атрибут hidden скрывает элемент при любом оформлении компонента. */
+  display: none!important;
+}
+@keyframes appear {
+  from {
+    opacity: .1;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+:root {
+  --kvil-card-radius: 16px;
+  --kvil-card-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 7%, transparent);
+  --landing-title: var(--text-36-relative);
+  --section-title: var(--text-27-relative);
+  --bg-a: var(--paper);
+  --bg-b: var(--soft);
+}
+body {
+  background: var(--bg-a);
+}
+@keyframes sysRing {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--orange) 75%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 16px color-mix(in srgb, var(--orange) 0%, transparent);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  a[href^="tel:"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  body {
+    padding-bottom: 0;
+  }
+}
+:root {
+  --layout: compact;
+  --hero-header-height: 56px;
+  scroll-padding-top: 68px;
+  scroll-padding-bottom: 68px;
+}
+@media (min-width: 480px) {
+  :root { --layout: phone; }
+}
+@media (min-width: 768px) {
+  :root {
+    --layout: tablet;
+    --hero-header-height: 68px;
+    scroll-padding-top: 80px;
+    scroll-padding-bottom: 0;
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --layout: desktop;
+    --hero-header-height: 64px;
+    scroll-padding-top: 64px;
+  }
+}
+
+.icon-check {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+  background: var(--icon-check) center/contain no-repeat;
+}
+
+.icon-arrow,.icon-chevron,.pack-arrow::before,
+#buy .marketplace::after,
+#dealer-ask .da-online-links .qz-shop::after,
+.cd-apply summary::after,#buy #dealer-options .dealer-choice::after {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  pointer-events: none;
+  background-color: currentColor;
+  mask: var(--icon-arrow) center/contain no-repeat;
+}
+.icon-chevron,.cd-apply summary::after,#buy #dealer-options .dealer-choice::after {
+  mask-image: var(--icon-chevron);
+}
+.icon-left { transform: rotate(180deg); }
+.icon-up { transform: rotate(-90deg); }
+.icon-external { transform: rotate(-45deg); }
+:is(.circle,.rv-arrow,.ob-arrow,.lb-nav) .icon-chevron { width: 20px; height: 20px; }
+.back-top > .icon-arrow {
+  width: 22px;
+  height: 22px;
+}

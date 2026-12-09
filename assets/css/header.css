@@ -1,0 +1,500 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--white);
+}
+.nav-inner {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.wordmark {
+  font-weight: 600;
+  font-size: var(--text-25);
+  letter-spacing: -1px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-quiz {
+  font-size: var(--text-15);
+  min-height: 42px;
+  padding: 11px var(--space-16);
+}
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  border: 0;
+  background: var(--on-dark);
+  color: var(--white);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.header .nav-call:focus-visible,.header .nav-telegram:focus-visible,.header .menu-toggle:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+.header nav {
+  order: 3;
+}
+.header nav a {
+  white-space: nowrap;
+}
+.header .sys-pill:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+html body .header .sys-pill,html body .header .sys-pill[hidden] {
+  background: var(--on-dark);
+  border-radius: 12px;
+  box-shadow: none;
+  margin: 0;
+}
+@media (hover: hover) {
+  html body .header .sys-pill:hover {
+    background: var(--muted);
+  }
+}
+html body .header .sys-pill svg.fav-ico {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  color: var(--white);
+}
+html body .header .sys-pill.has-fav svg.fav-ico path {
+  fill: var(--orange);
+  stroke: var(--white);
+  stroke-width: 1.4;
+}
+html body .header .sys-pill .sys-badge {
+  position: static;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--white);
+  font-size: var(--text-15);
+  font-weight: 700;
+  line-height: 1;
+}
+html body .header .sys-pill.has-fav {
+  width: auto;
+  padding: 0 14px 0 var(--space-12);
+}
+.header .sys-pill svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header .sys-pill.is-pulse {
+  animation: sysRing .8s ease-out 2;
+  }
+}
+.header .sys-pill:not(.has-fav) {
+  display: none;
+}
+.header:has(.sys-pill.has-fav) .nav-quiz {
+  display: none;
+}
+@media (hover: hover) {
+  .header .sys-pill.has-fav:hover {
+    background: var(--orange-hover);
+  }
+}
+.header .sys-pill.has-fav svg path {
+  fill: var(--white);
+  stroke: var(--white);
+}
+.header .sys-pill.has-fav .sys-badge {
+  background: transparent;
+  color: var(--white);
+  box-shadow: none;
+  border: 0;
+  font-weight: 700;
+}
+.header .nav-call svg {
+  display: block;
+}
+@media (min-width: 1100px) {
+  html body .header #nav a {
+    color: var(--white);
+  }
+  html body .header #nav a:focus-visible {
+    color: var(--white);
+  }
+  @media (hover: hover) {
+    html body .header #nav a:hover {
+      color: var(--white);
+    }
+  }
+  html body .header .wordmark img {
+    width: 156px;
+  }
+  html body .header #nav {
+    padding-bottom: 2px;
+  }
+  html body .header .nav-quiz {
+    margin-left: -16px;
+    padding: 0 20.5px 2px 19.5px;
+    line-height: 20px;
+  }
+  .header .sys-pill.has-fav {
+    order: 4;
+    width: auto;
+    padding: 0 14px 0 var(--space-12);
+    gap: var(--space-8);
+    border-radius: 12px;
+  }
+  .header .sys-pill .sys-badge {
+    position: static;
+    transform: none;
+    margin: 0;
+  }
+  .header:not(:has(.sys-pill.has-fav)) .nav-quiz {
+    display: inline-flex;
+  }
+}
+@container style(--layout: compact) or style(--layout: phone) or style(--layout: tablet) {
+  .nav-inner {
+    gap: 18px;
+  }
+  .nav-quiz {
+    display: none;
+  }
+  html body .header .sys-pill.has-fav {
+    gap: 6px;
+  }
+  html body .header .sys-pill {
+    margin-left: auto;
+  }
+  .header .nav-call svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  .header:has(.sys-pill.has-fav) .nav-call {
+    margin-left: 0;
+  }
+  html body .header #nav a {
+    display: block;
+    text-align: center;
+    padding: 14px 0;
+    font-size: var(--text-20);
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--white);
+  }
+  html body .header #nav a + a {
+    border-top: 1px solid color-mix(in srgb, var(--white) 12.16%, transparent);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .header .sys-pill.is-pulse {
+    animation: none;
+  }
+}
+.header:has(.sys-pill.has-fav) .nav-mobile-cta {
+  display: none;
+}
+@container style(--layout: compact) {
+  .header:has(.has-fav) .wordmark img {
+    width: 96px;
+  }
+  .header:has(.has-fav) .sys-pill.has-fav {
+    padding-inline: var(--space-8);
+  }
+}
+.wordmark img {
+  display: block;
+  width: 164px;
+  height: auto;
+}
+@container style(--layout: compact) {
+  .wordmark img {
+    width: 144px;
+  }
+}
+@media (min-width: 1100px) {
+  html body .header #nav {
+    margin-left: clamp(var(--space-16),3vw,48px);
+    margin-right: auto;
+  }
+}
+@container style(--layout: compact) or style(--layout: phone) or style(--layout: tablet) {
+  html body .header #nav {
+    padding-top: 4px;
+    padding-bottom: var(--space-12);
+  }
+}
+.header .nav-inner {
+  height: var(--hero-header-height);
+}
+@container style(--layout: tablet) {
+  .header #nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--ink);
+    color: var(--white);
+    padding: var(--space-12) 28px;
+    flex-direction: column;
+    gap: 0;
+  }
+  .header #nav.open {
+    display: flex;
+  }
+}
+.header .sys-pill[hidden] {
+  display: none;
+}
+@container style(--layout: compact) or style(--layout: phone) or style(--layout: tablet) {
+  .header #nav {
+    top: var(--hero-header-height);
+  }
+  .header .nav-call .call-num {
+    display: none;
+  }
+}
+.header .nav-call {
+  place-items: center;
+  flex: none;
+  order: 5;
+}
+.header .nav-quiz {
+  order: 4;
+}
+.menu-toggle-label {
+  display: none;
+}
+@container style(--layout: compact) or style(--layout: phone) or style(--layout: tablet) {
+  .header .nav-inner {
+    gap: var(--space-8);
+  }
+  .header .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin-left: 0;
+    border-radius: 12px;
+    color: var(--white);
+  }
+}
+.header .sys-pill {
+  order: 4;
+  margin-right: var(--space-8);
+}
+@container style(--layout: compact) or style(--layout: phone) or style(--layout: tablet) {
+  .header .sys-pill {
+    order: 0;
+    margin: 0 0 0 auto;
+  }
+}
+.header .sys-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-14);
+  font-weight: 700;
+  cursor: pointer;
+}
+.header .fav-label {
+  display: none;
+}
+.header .nav-quiz {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .header .nav-quiz:hover {
+    background: var(--orange-hover);
+  }
+}
+.header .sys-pill,.header .sys-pill[hidden] {
+  position: relative;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  background: var(--paper);
+}
+@media (hover: hover) {
+  .header .sys-pill:hover {
+    background: var(--white);
+  }
+}
+.header .sys-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: var(--text-11);
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.header .sys-pill.has-fav {
+  background: var(--orange);
+}
+.header .nav-call:focus-visible, .header .nav-telegram:focus-visible {
+  background: var(--muted);
+}
+@media (hover: hover) {
+  .header .nav-call:hover, .header .nav-telegram:hover {
+    background: var(--muted);
+  }
+}
+.nav-mobile-cta {
+  display: none;
+}
+@container style(--layout: compact) or style(--layout: phone) {
+  .nav-inner {
+    height: 68px;
+  }
+  .wordmark {
+    font-size: var(--text-23);
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .header .wordmark img {
+    width: 132px;
+    height: auto;
+  }
+  .header .sys-pill {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+    font-size: var(--text-12);
+    gap: 4px;
+    width: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+}
+.header .nav-call, .header .nav-telegram {
+  background: var(--on-dark);
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-weight: 700;
+  font-size: var(--text-15);
+  padding: 0;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.header .menu-toggle {
+  background: var(--on-dark);
+}
+.header .nav-quiz,.header .wordmark,.header .sys-pill,.header .nav-call {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.header .nav-mobile-cta {
+  display: none;
+}
+@container style(--layout: compact) or style(--layout: phone) or style(--layout: tablet) {
+  .header .nav-call {
+    order: 1;
+    flex: none;
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+    margin-left: auto;
+    height: 44px;
+    align-self: center;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .header .menu-toggle {
+    order: 2;
+    flex: none;
+  }
+  .nav-mobile-cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--orange);
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: var(--space-8);
+    opacity: 1;
+  }
+}
+@media (min-width: 1100px) {
+  .header .nav-call {
+    margin-left: calc(var(--space-8) - var(--hdr-gap,28px));
+  }
+  .header .fav-label {
+    display: inline;
+    color: var(--white);
+    font-weight: 700;
+    font-size: var(--text-15);
+    white-space: nowrap;
+  }
+}
+
+.header .nav-telegram {
+  order: 6;
+  flex: none;
+  gap: var(--space-8);
+  margin-left: calc(var(--space-8) - var(--hdr-gap, 28px));
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .header .nav-inner {
+    --hdr-gap: 8px;
+    gap: var(--hdr-gap);
+  }
+  html body .header #nav {
+    margin-left: 0;
+    gap: var(--space-12);
+  }
+  html body .header .nav-quiz {
+    margin-left: 0;
+    padding-inline: var(--space-12);
+  }
+}
+@container style(--layout: compact) or style(--layout: phone) or style(--layout: tablet) {
+  .header .nav-telegram {
+    order: 1;
+    width: 44px;
+    margin-left: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 359px) {
+  .header .nav-inner {
+    gap: 4px;
+  }
+  .header:has(.has-fav) .wordmark img {
+    width: 72px;
+  }
+}

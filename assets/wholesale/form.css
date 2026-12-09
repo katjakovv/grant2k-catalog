@@ -1,0 +1,110 @@
+#crm-preview {margin:0}
+#crm-preview .b24-form {--b24-font-family:Okta,Arial,sans-serif;font-family:Okta,Arial,sans-serif}
+#crm-preview .b24-form-wrapper {max-width:none;box-shadow:none;border:0}
+#crm-preview .b24-form-header {display:none}
+#crm-preview .b24-form-padding-side,#crm-preview .b24-form-content {padding:0}
+#crm-preview div:has(> .b24-form-field-name) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px var(--space-16)}
+#crm-preview .b24-form-field {margin:0;min-width:0;grid-column:1/-1}
+#crm-preview :is(.b24-form-field-name,.b24-form-field-phone,.b24-form-field-company-name,.b24-form-field-string) {grid-column:auto}
+#crm-preview .b24-form-control-container:has(.b24-form-control-label) {padding-top:27px}
+#crm-preview .b24-form-control-container .b24-form-control-label {position:absolute;inset:0 auto auto 0;transform:none;margin:0;letter-spacing:normal;color:var(--ink);opacity:1;font:650 var(--text-15)/20px Okta,Arial,sans-serif}
+#crm-preview :is(input,textarea).b24-form-control {background:var(--white);color:var(--ink);border:1.5px solid var(--on-dark-text);border-radius:12px;padding:var(--space-12) 14px;font:400 var(--text-16)/1.35 Okta,Arial,sans-serif;height:50px}
+#crm-preview textarea.b24-form-control {height:80px}
+#crm-preview .b24-form-control:focus {outline:2px solid var(--ink);outline-offset:1px}
+#crm-preview .b24-form-btn {font-family:Okta,Arial,sans-serif;border-radius:12px}
+.wh-preview-note {margin:14px 0 0;color:var(--muted);font-size:var(--text-14)}
+
+#crm-preview .b24-form-wrapper {--b24-font-family:Okta,Arial,sans-serif}
+#crm-preview .b24-form-control-required {color:inherit;font:inherit}
+#crm-preview .b24-form-control-alert-message {
+  position:static;max-width:100%;margin-top:5px;padding:0;background:transparent;
+  color:var(--error);font:500 var(--text-14)/1.4 Okta,Arial,sans-serif;animation:none;
+}
+#crm-preview .b24-form-control-alert-message::before,
+#crm-preview .b24-form-control-alert-message::after {display:none}
+#crm-preview .b24-form-control-alert .b24-form-control {border-color:var(--error)}
+#crm-preview [role=combobox] {cursor:pointer}
+#crm-preview [role=combobox]::after {
+  content:"";opacity:1;position:absolute;right:17px;top:42px;width:16px;height:16px;
+  border:0;background:var(--icon-chevron) center/contain no-repeat;transform:rotate(90deg);pointer-events:none;
+}
+#crm-preview [role=combobox][aria-expanded=true]::after {transform:rotate(-90deg)}
+#crm-preview [role=combobox] input {padding-right:76px;cursor:pointer}
+#crm-preview [role=combobox] .b24-form-icon-after {right:32px;top:27px;height:50px}
+#crm-preview .b24-form-field-list .b24-form-dropdown {position:relative;inset:auto;height:0;order:2;z-index:20}
+#crm-preview .b24-form-field-list .b24-form-dropdown-container {
+  position:absolute;inset:4px 0 auto;width:100%;min-height:0;max-height:min(240px,45dvh);overflow:auto;overscroll-behavior:contain;
+  margin:0;border:1px solid var(--on-dark-text);border-radius:12px;
+  background:var(--white);box-shadow:0 6px 18px color-mix(in srgb, var(--ink) 13.33%, transparent);transform:none;transition:none;
+}
+#crm-preview .b24-form-dropdown-header {display:none}
+#crm-preview .b24-form-control-list-selector-item {min-height:44px;padding:10px 14px}
+#crm-preview .b24-form-control-list-selector-item-title {font:400 var(--text-16)/1.4 Okta,Arial,sans-serif;color:var(--ink)}
+#crm-preview .b24-form-control-list-selector-item.b24-form-control-list-selector-item-focused {background:var(--paper)}
+@media (hover: hover) {
+  #crm-preview .b24-form-control-list-selector-item:hover {background:var(--paper)}
+}
+#crm-preview .wh-read-consent {margin:4px 0 0 var(--space-24);background:none;border:0;text-decoration:underline;color:var(--ink);font:inherit;cursor:pointer}
+
+/* Each editable field keeps one line for validation. Longer messages can wrap. */
+#crm-preview .b24-form-control-container {margin-bottom:0;transition:none}
+#crm-preview .b24-form-field {transition:none}
+/* Bitrix reserves 24px below an invalid field. The message already has its own row. */
+#crm-preview .b24-form-field.b24-form-control-alert > :last-child {margin-block-end:calc(-1 * var(--space-24))}
+#crm-preview .b24-form-field:not(.b24-form-field-bool) .b24-form-control-container:has(> .b24-form-control-alert-message[style*="display: none"])::before {
+  content:"";display:block;height:16px;order:3;
+}
+#crm-preview .b24-form-control-container:has(> .b24-form-control-label) {
+  display:flex;flex-direction:column;padding-top:0;
+}
+#crm-preview .b24-form-control-container .b24-form-control-label {
+  position:static;order:-1;padding:0;margin:0 0 6px;line-height:20px;transition:none;
+}
+#crm-preview .b24-form-control-alert-message {margin:0;line-height:16px;font-size:var(--text-13)}
+#crm-preview .b24-form-field-bool .b24-form-control-container::before {display:none}
+#crm-preview :is(.b24-form-field-agreement,.b24-form-field-bool) label {
+  display:flex;align-items:flex-start;gap:var(--space-8);cursor:pointer;color:var(--ink);font:400 var(--text-15)/22px Okta,Arial,sans-serif;
+}
+#crm-preview :is(.b24-form-field-agreement,.b24-form-field-bool) input[type=checkbox] {
+  flex:none;width:20px;height:20px;margin:1px 0;accent-color:var(--ink);
+}
+#crm-preview .b24-form-control-desc {color:var(--ink);opacity:1;font:inherit}
+#crm-preview .b24-form-field-agreement .b24-form-control-container {display:flex;flex-direction:column}
+#crm-preview .b24-form-field-agreement .b24-form-control-required {margin-inline-start:-6px}
+#crm-preview .wh-read-consent {align-self:flex-start;margin:0 0 0 28px;font:400 var(--text-14)/20px Okta,Arial,sans-serif}
+#crm-preview .b24-form-field-agreement .b24-form-control-alert-message {margin-inline-start:28px}
+#crm-preview .b24-form-field-bool {margin-block:0 6px}
+#crm-preview .b24-form-field-text .b24-form-control {resize:vertical}
+#crm-preview .b24-form-btn-container {margin-top:4px}
+#crm-preview .b24-form-field-list:has([aria-expanded=true]) {position:relative;z-index:2}
+#crm-preview .b24-form-field-agreement .b24-form-control-alert-message {min-height:16px}
+#crm-preview :is(.b24-form-field-bool,.b24-form-field-agreement) input[type=checkbox] {
+  appearance:none;display:grid;place-content:center;background:var(--white);
+  border:1.5px solid var(--ink);border-radius:5px;cursor:pointer;
+}
+#crm-preview :is(.b24-form-field-bool,.b24-form-field-agreement) input:checked {background:var(--ink)}
+#crm-preview :is(.b24-form-field-bool,.b24-form-field-agreement) input:checked::after {
+  content:"";width:14px;height:14px;background:var(--icon-check) center/contain no-repeat;
+  filter:brightness(0) invert(1);
+}
+#crm-preview .b24-form-field-agreement .b24-form-control-desc,
+#crm-preview .b24-form-sign .b24-form-sign-abuse-link,
+#crm-preview .wh-read-consent {color:var(--muted);opacity:1}
+#crm-preview .b24-form-control-required {color:var(--error)}
+#crm-preview .b24-form-field-bool .b24-form-control-desc {color:var(--ink);font-weight:700}
+#crm-preview .wh-read-consent {display:block;margin:0 auto 0 0;padding:4px 0;text-align:left}
+#crm-preview .b24-form-sign {justify-content:space-between;align-items:baseline;gap:4px var(--space-8);text-align:start;padding:var(--space-12) 0 0;margin:0}
+#crm-preview .b24-form-sign > div:has(.b24-form-sign-abuse) {margin-inline-start:auto}
+#crm-preview .b24-form-sign-abuse-help {margin-inline-end:0}
+@container style(--layout: compact) {#crm-preview div:has(> .b24-form-field-name){grid-template-columns:minmax(0,1fr)}
+  #crm-preview .b24-form-sign {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+  #crm-preview .b24-form-sign-abuse {max-width:100%;text-align:right}
+  #crm-preview .b24-form-sign-abuse-help {flex:none}
+  #crm-preview .wh-read-consent {font-size:var(--text-13);line-height:18px;padding:0}}
+@media (forced-colors:active) {
+  #crm-preview :is(.b24-form-field-bool,.b24-form-field-agreement) input[type=checkbox] {appearance:auto}
+  #crm-preview :is(.b24-form-field-bool,.b24-form-field-agreement) input:checked::after {content:none}}
+
+@media (prefers-reduced-motion: reduce) {
+  #crm-preview *, #crm-preview ::before, #crm-preview ::after {animation:none;transition:none}
+}

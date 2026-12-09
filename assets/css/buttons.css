@@ -1,0 +1,91 @@
+/* Общий отклик сохраняет фон и геометрию каждого элемента. */
+@media (hover: hover) {
+  :where(button, a[href], summary, [role="button"], [role="option"]):where(:not(:disabled, [aria-disabled="true"])):hover {
+    filter: brightness(.96);
+  }
+}
+:where(button, a[href], summary, [role="button"], [role="option"]):where(:not(:disabled, [aria-disabled="true"])):active {
+  filter: brightness(.88);
+}
+.btn {
+  display: inline-flex;
+  gap: var(--space-16);
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 13px 22px;
+  background: var(--orange);
+  color: var(--white);
+  border: 0;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.btn.light {
+  background: var(--white);
+  color: var(--ink);
+}
+.btn.ghost {
+  background: var(--soft);
+  color: var(--ink);
+}
+#quiz .qz-saved button,
+.da-saved button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+#applications .apps-tab,
+#faq .fq-tabs [role=tab] {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-15);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#reviews .rv-arrow,
+#objects .ob-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 var(--text-18)/1 Arial,sans-serif;
+  cursor: pointer;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-top: 26px;
+}
+.text-link {
+  border: 0;
+  background: none;
+  padding: var(--space-8) 0;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  font-weight: 600;
+}
+#wh-form .btn {
+  font-family: inherit;
+  font-size: var(--text-17);
+}
