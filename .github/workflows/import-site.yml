@@ -1,0 +1,23 @@
+name: Copy GRANT2K release
+on:
+  push:
+    paths:
+      - '.github/workflows/import-site.yml'
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import published site
+        run: |
+          if test -f index.html; then exit 0; fi
+          curl --fail --location --silent --show-error https://api.github.com/repos/katjakovv/grant2k-demo/tarball/44a73fc950f61653303a49b983f23d991ddc9d26 -o "$RUNNER_TEMP/site.tgz"
+          tar xzf "$RUNNER_TEMP/site.tgz" --strip-components=1
+          sed -i 's/grant2k-demo/grant2k-catalog/g' index.html editor.html robots.txt sitemap.xml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -m 'Опубликовать копию GRANT2K'
+          git push origin HEAD:main
