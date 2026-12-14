@@ -1,31 +1,79 @@
-// Выбор относится только к каталогу, в том числе на общем домене GitHub Pages.
-const catalogConsent = (() => {
-  const key = 'grant2k.consent.v1';
-  function read() {
-    try {
-      const v = JSON.parse(localStorage.getItem(key));
-      if (typeof v?.functional === 'boolean' && typeof v.analytics === 'boolean'
-          && Number.isFinite(v.until) && v.until > Date.now()) return v;
-    } catch { /* Хранилище недоступно. Запрашиваем выбор в этой вкладке. */ }
-    return null;
-  }
-  let current = read();
+const catalogServices = (() => {
   const banner = document.querySelector('#cookie-banner');
-  const dialog = document.querySelector('#cookie-prefs');
-  const functions = dialog.querySelector('#cookie-functions');
-  const analytics = dialog.querySelector('#cookie-analytics');
   const formHost = document.querySelector('#crm-preview');
-  let expiry, resume;
-  function settings(needFunctions = false, callback) {
-    functions.checked = needFunctions || (current?.functional ?? true);
-    analytics.checked = current?.analytics ?? true;
-    resume = callback;
-    dialog.showModal();
+  const dialog = document.querySelector('#cookie-prefs');
+  const analytics = dialog.querySelector('#cookie-analytics');
+  const key = 'grant2k.stats.until';
+  function read() {
+    try { return Number(localStorage.getItem(key)) || 0; } catch { return 0; }
   }
-  function mapNotice(host) {
-    const node = document.querySelector('#cookie-map').content.firstElementChild.cloneNode(true);
-    node.querySelector('[data-map-settings]').onclick = () => settings(true);
-    host.append(node);
+  let until = read();
+  let current = until > Date.now() ? {analytics:true} : null;
+  let expiry;
+  function schedule() {
+    clearTimeout(expiry);
+    if (!current?.analytics) return;
+    if (until <= Date.now()) return stop();
+    expiry = setTimeout(schedule, Math.min(2147483647, until - Date.now()));
+  }
+  function stop() {
+    landingTracking = false;
+    try { window.ym?.(115080122,'destruct'); } catch { /* Перезагрузка остановит счётчик. */ }
+    if (trackingEligible) clearAnalytics();
+    location.reload();
+  }
+  function save(enabled) {
+    const previous = current?.analytics;
+    current = {analytics:enabled};
+    const end = new Date();
+    end.setMonth(end.getMonth() + 6);
+    until = enabled ? +end : 0;
+    try {
+      if (enabled) localStorage.setItem(key, String(until));
+      else localStorage.removeItem(key);
+    } catch { /* Выбор действует до перезагрузки. */ }
+    dialog.close();
+    banner.hidden = true;
+    if (!enabled && previous) return stop();
+    if (enabled) enableAnalytics();
+    schedule();
+  }
+  document.querySelectorAll('[data-settings]').forEach(button => button.onclick = () => {
+    analytics.checked = current?.analytics ?? true;
+    dialog.showModal();
+  });
+  dialog.querySelector('.modal-close').onclick = () => dialog.close();
+  dialog.querySelector('[data-save]').onclick = () => save(analytics.checked);
+  banner.querySelector('[data-all]').onclick = () => save(true);
+  window.addEventListener('storage', e => {
+    if ((e.key === key || e.key === null) && current?.analytics && read() <= Date.now()) stop();
+  });
+  function showNotice() {
+    if (current) return;
+    const actions = document.querySelector('.hero .actions');
+    function place() {
+      const buttons = actions.getBoundingClientRect();
+      const panel = banner.getBoundingClientRect();
+      banner.classList.toggle('wait-for-space', buttons.bottom + 16 > panel.top);
+    }
+    banner.hidden = false;
+    place();
+    const resize = new ResizeObserver(() => {
+      if (banner.hidden) {
+        resize.disconnect();
+        window.removeEventListener('scroll', place);
+        window.removeEventListener('resize', place);
+        return;
+      }
+      place();
+      const space = banner.offsetHeight + parseFloat(getComputedStyle(banner).bottom) + 16;
+      document.documentElement.style.setProperty('--cookie-space', space + 'px');
+    });
+    resize.observe(banner);
+    resize.observe(actions);
+    resize.observe(document.querySelector('.hero'));
+    window.addEventListener('scroll', place, {passive:true});
+    window.addEventListener('resize', place);
   }
   function clearAnalytics() {
     // Только доступные сайту идентификаторы. Сторонние домены управляют своими cookies.
@@ -44,42 +92,6 @@ const catalogConsent = (() => {
         }
       }
     } catch { /* Настройки браузера могут запрещать доступ к хранилищам. */ }
-  }
-  function scheduleExpiry() {
-    clearTimeout(expiry);
-    if (!current) return;
-    if (Date.now() >= current.until) return stop(null);
-    expiry = setTimeout(scheduleExpiry, Math.min(2147483647, current.until - Date.now()));
-  }
-  function stop(next) {
-    // Скрипты внешних поставщиков нельзя полностью остановить удалением тега.
-    if (!next?.analytics) {
-      landingTracking = false;
-      try { window.ym?.(115080122, 'destruct'); } catch { /* Перезагрузка остановит счётчик. */ }
-      if (trackingEligible) clearAnalytics();
-    }
-    location.reload();
-  }
-  function save(functional, analyticsAllowed) {
-    const end = new Date();
-    end.setMonth(end.getMonth() + 6);
-    const previous = current;
-    current = {functional, analytics: analyticsAllowed, until: +end};
-    try { localStorage.setItem(key, JSON.stringify(current)); } catch { /* Только в памяти. */ }
-    const callback = resume;
-    resume = null;
-    dialog.close();
-    banner.hidden = true;
-    if ((previous?.functional && !functional) || (previous?.analytics && !analyticsAllowed)) return stop(current);
-    if (!analyticsAllowed && trackingEligible) clearAnalytics();
-    if (functional && !previous?.functional) {
-      enableFavorites();
-      enableDealerMap();
-      if (document.querySelector('#dealer-ask[open] .da-map')) daRender();
-    }
-    if (analyticsAllowed && !previous?.analytics) enableAnalytics();
-    if (functional) callback?.();
-    scheduleExpiry();
   }
   function enableAnalytics() {
     if (!trackingEligible || landingTracking) return;
@@ -119,54 +131,19 @@ const catalogConsent = (() => {
     formHost.innerHTML = '<div class="cookie-form"><p>Битрикс24 запоминает источник перехода и просмотр формы в браузере. Если вы не хотите загружать сервис, отправьте запрос на <a href="mailto:info@kvil.ru">info@kvil.ru</a>.</p><button class="btn" type="button">Загрузить форму Битрикс24</button></div>';
     formHost.querySelector('button').onclick = () => loadForm('7', formHost);
   }
-  function refresh() {
-    const saved = read();
-    if (saved?.functional !== current?.functional || saved?.analytics !== current?.analytics) return stop(saved);
-    current = saved;
-    scheduleExpiry();
-  }
-  window.addEventListener('storage', e => { if (e.key === key || e.key === null) refresh(); });
-  window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
-  dialog.querySelector('.modal-close').onclick = () => dialog.close();
-  dialog.onclose = () => { banner.hidden = !!current; resume = null; };
-  document.querySelectorAll('[data-settings]').forEach(button => button.onclick = () => settings());
-  document.querySelectorAll('[data-minimal]').forEach(button => button.onclick = () => save(false, false));
-  dialog.querySelector('[data-save]').onclick = () => save(functions.checked, analytics.checked);
-  banner.querySelector('[data-all]').onclick = () => save(true, true);
   function init() {
-    banner.hidden = !!current;
-    // Сохраняем раскладку первого экрана до следующей загрузки страницы.
-    document.body.classList.toggle('cookie-visit', !current);
-    if (!current && window.ResizeObserver) {
-      const actions = document.querySelector('.hero .actions');
-      const place = () => {
-        if (banner.hidden) return;
-        const buttons = actions.getBoundingClientRect();
-        const panel = banner.getBoundingClientRect();
-        banner.classList.toggle('wait-for-space', buttons.bottom + 16 > panel.top
-          && buttons.right > panel.left && buttons.left < panel.right);
-      };
-      place();
-      window.addEventListener('scroll', place, {passive:true});
-      window.addEventListener('resize', place);
-      const resize = new ResizeObserver(() => {
-        if (banner.hidden) {
-          window.removeEventListener('scroll', place);
-          window.removeEventListener('resize', place);
-          return resize.disconnect();
-        }
-        place();
-        const space = banner.offsetHeight + parseFloat(getComputedStyle(banner).bottom) + 16;
-        document.documentElement.style.setProperty('--cookie-space', space + 'px');
-      });
-      resize.observe(banner);
-      resize.observe(actions);
-      resize.observe(document.querySelector(".hero"));
-    }
-    if (current?.functional) enableDealerMap();
-    else mapNotice(mapHost);
     if (current?.analytics) enableAnalytics();
-    scheduleExpiry();
+    schedule();
+    showNotice();
+    const openMap = document.createElement('button');
+    openMap.className = 'btn';
+    openMap.type = 'button';
+    openMap.textContent = 'Показать Яндекс Карты';
+    openMap.onclick = () => {
+      openMap.remove();
+      enableDealerMap();
+    };
+    mapHost.append(openMap);
   }
-  return {init, settings, mapNotice, wholesale, get functional() { return !!current?.functional; }};
+  return {init, wholesale};
 })();

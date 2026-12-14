@@ -702,10 +702,7 @@ $$('[data-quiz-object]').forEach(b=>b.onclick=()=>{answers={};history=[];quizSte
 
 // Claude, шаг 5: видео загружается по нажатию на обложку
 (()=>{const box=document.querySelector('#how .hw-video');if(!box)return;const play=()=>{const f=document.createElement('iframe');f.src=box.dataset.video;f.title='Как подготовить и покрасить';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';box.classList.add('is-playing');box.replaceChildren(f);f.focus()};
-  box.querySelector('.hw-cover').addEventListener('click',()=>{
-    if(catalogConsent.functional) play();
-    else catalogConsent.settings(true,play);
-  });
+  box.querySelector('.hw-cover').addEventListener('click',play);
 })();
 
 // Claude, шаг 8: объекты — карусель по кругу, активный кадр в центре
@@ -960,7 +957,6 @@ function pointBounds(){
 let widgetAllowed=false;
 function allowWidget(){if(dealerMap||widgetAllowed)return;widgetAllowed=true;updateWidget()}
 function enableDealerMap(){
-  mapHost.querySelector('.cookie-map')?.remove();
   mapHost.append(widget);
   const sdk=document.createElement('script');
   sdk.src='assets/dealer-map.js?v=cd12b5d';
@@ -1329,8 +1325,7 @@ function daStep1(body){
    <div class="da-switch" role="group" aria-label="Вид"><button type="button" data-view="list" aria-pressed="${da.view==='list'}">Списком</button><button type="button" data-view="map" aria-pressed="${da.view==='map'}">На карте</button></div>
    <p class="da-count">${esc(head)}</p>${da.view==='map'?'<div class="da-map"></div>':''}<div class="da-list">${pts.map(daCard).join('')}</div>
    <p class="da-note">Цену, наличие и колеровку уточняйте у продавца.</p>`;
-  if(da.view==='map' && !catalogConsent.functional) catalogConsent.mapNotice($('.da-map',body));
-  else if(da.view==='map'){const host=$('.da-map',body),f=document.createElement('iframe');f.title='Яндекс Карты · точки продаж';f.loading='lazy';host.append(f);requestAnimationFrame(()=>{f.src=daMapUrl(pts,host)})}
+  if(da.view==='map'){const host=$('.da-map',body),f=document.createElement('iframe');f.title='Яндекс Карты · точки продаж';f.loading='lazy';host.append(f);requestAnimationFrame(()=>{f.src=daMapUrl(pts,host)})}
   const input=$('#da-city-input',body);
   $('.da-city',body).onsubmit=e=>{e.preventDefault();const v=input.value.trim(),k=cityKey(v);const hit=citiesByKey.get(k)||(k?sortedCities.filter(c=>cityKey(c).startsWith(k)):[]).find((c,_,arr)=>arr.length===1);da.city=hit||'';da.typed=hit?'':v;daRender()};
   input.addEventListener('change',()=>{const hit=citiesByKey.get(cityKey(input.value));if(hit){da.city=hit;da.typed='';daRender()}});
@@ -1456,8 +1451,7 @@ document.addEventListener('click',e=>{
 });
 // Claude, шаг 14: сохранение систем в этом браузере, «Система» в шапке, «Мои системы» (ТЗ, разделы 3, 6, 10)
 const SYS_KEY='grant2k.systems.v2',SYS_MAX=20;
-let sysOK=catalogConsent.functional;
-function enableFavorites(){sysOK=true;sysChanged()}
+const sysOK=(()=>{try{localStorage.setItem(SYS_KEY+'.test','1');localStorage.removeItem(SYS_KEY+'.test');return true}catch{return false}})();
 let sysPending=null; // удалённая, но ещё не стёртая запись: {rec,index,timer}
 function sysRead(){if(!sysOK)return [];try{const d=JSON.parse(localStorage.getItem(SYS_KEY)||'{"version":2,"systems":[]}');if(!Array.isArray(d.systems))return [];
   const clean=d.systems.filter(s=>!Array.isArray(s?.items)||!s.items.some(it=>it&&Object.hasOwn(it,'colour')));
@@ -1720,7 +1714,7 @@ if(/[?&]s=/.test(location.search))openSystemFromLink();
 function showContactForm(partnership = false){$('#info-body').innerHTML=`<h2 id="info-title">${partnership ? 'Заявка на сотрудничество' : 'Заказать звонок'}</h2><p>Демонстрация формы. Введённые данные не сохраняются и не отправляются.</p><form class="form" id="callback-form"><label>Телефон<input name="phone" type="tel" required autocomplete="off" placeholder="+7 ___ ___-__-__" inputmode="tel" pattern="[+0-9 \\(\\)\\-]{10,24}"></label>${partnership ? '' : '<label>Имя <span class="note">Необязательно</span><input name="name" autocomplete="off"></label>'}<label>Комментарий <span class="note">Необязательно</span><textarea name="comment"></textarea></label><button class="btn" type="submit">Проверить форму</button></form><div id="form-result" role="status"></div>`;$('#callback-form').onsubmit=e=>{e.preventDefault();$('#form-result').className='message';$('#form-result').textContent='Демонстрация завершена. Заявка не отправлена. Для связи позвоните: 8-800-101-52-39.';e.target.reset()};openDialog($('#info'))};
 if($('#callback'))$('#callback').onclick = () => showContactForm();
 const showWholesale = () => {
-  catalogConsent.wholesale();
+  catalogServices.wholesale();
   openDialog(document.querySelector('#wh-form'));
   landingGoal('wholesale_form_open');
 };
@@ -1770,7 +1764,7 @@ function observeLandingViews() {
   const stage=document.querySelector('.ob-stage');
   if(stage)new MutationObserver(()=>stage.querySelectorAll('.ob-photo').forEach(schedule)).observe(stage,{subtree:true,attributes:true,attributeFilter:['aria-hidden']});
 }
-catalogConsent.init();
+catalogServices.init();
 
 // Pure matrix function is exposed for repeatable local verification, without network requests.
 window.grantPrototype={result,products,quizOptions};
