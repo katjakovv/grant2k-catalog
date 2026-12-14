@@ -31,7 +31,7 @@ const catalogConsent = (() => {
     // Только доступные сайту идентификаторы. Сторонние домены управляют своими cookies.
     try {
       for (const k of Object.keys(localStorage)) {
-        if (/^(_ym_|_ym114814405|b24_crm_guest_|grant2k\.test\.buyView$)/.test(k)) localStorage.removeItem(k);
+        if (/^(_ym_|_ym115080122|b24_crm_guest_|grant2k\.test\.buyView$)/.test(k)) localStorage.removeItem(k);
       }
       for (const k of Object.keys(sessionStorage)) {
         if (/^b24-analytics-counter-(7|9)-/.test(k)) sessionStorage.removeItem(k);
@@ -55,7 +55,7 @@ const catalogConsent = (() => {
     // Скрипты внешних поставщиков нельзя полностью остановить удалением тега.
     if (!next?.analytics) {
       landingTracking = false;
-      try { window.ym?.(114814405, 'destruct'); } catch { /* Перезагрузка остановит счётчик. */ }
+      try { window.ym?.(115080122, 'destruct'); } catch { /* Перезагрузка остановит счётчик. */ }
       if (trackingEligible) clearAnalytics();
     }
     location.reload();
