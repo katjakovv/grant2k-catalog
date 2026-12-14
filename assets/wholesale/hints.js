@@ -1,8 +1,5 @@
 (() => {
   const root = document.getElementById('crm-preview');
-  // This script runs before the deferred Bitrix loader.
-  const loader = root.querySelector('script[data-b24-form="inline/7/qbhr3z"]');
-  loader?.setAttribute('data-b24-form-telemetry-sign', 'v1:7:site.850699f71dccac1376aa12e81a8b7334fb829236844bc20c11139c98bf2f98d5');
   const checkboxSelector = '[data-testid="crm-agreement-checkbox-AGREEMENT_1"]';
   let readingAgreement = false;
 

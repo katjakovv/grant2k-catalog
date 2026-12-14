@@ -7,7 +7,7 @@ const assets = path.resolve(__dirname, '../assets');
 const sections = [
   'base', 'layout', 'buttons', 'header', 'hero', 'applications', 'benefits',
   'catalog', 'how', 'faq', 'reviews', 'objects', 'buy', 'footer', 'dialogs',
-  'quiz', 'wholesale',
+  'quiz', 'wholesale', 'cookies',
 ];
 const read = (file) => fs.readFileSync(path.join(assets, file), 'utf8');
 const landing = sections.map((name) => read('css/' + name + '.css')).join('\n');
