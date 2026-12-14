@@ -22,7 +22,7 @@ const trackingEligible = window.top === window.self && location.hostname === 'ka
   && !['preview','editor','test','_ym_debug','ym_debug'].some(key => trackingQuery.has(key))
   && trackingQuery.get('utm_medium') !== 'test';
 function landingGoal(name, params = {}) {
-  if (landingTracking) window.ym?.(114814405,'reachGoal',name,{[name]:params});
+  if (landingTracking) window.ym?.(115080122,'reachGoal',name,{[name]:params});
 }
 function startLandingTracking() {
   landingTracking = true;
@@ -31,8 +31,8 @@ function startLandingTracking() {
     m[i].l=1*new Date();
     for (var j=0;j<document.scripts.length;j++) {if(document.scripts[j].src===r)return;}
     k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
-  })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114814405','ym');
-  ym(114814405,'init',{ssr:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+  })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115080122','ym');
+  ym(115080122,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
 
   window.addEventListener('b24:form:init', (event) => {
     const form = event.detail?.object;
@@ -40,7 +40,7 @@ function startLandingTracking() {
 
     // Метрика может не вызвать callback. Отправка формы от него не зависит.
     try {
-      window.ym?.(114814405, 'getClientID', (clientID) => {
+      window.ym?.(115080122, 'getClientID', (clientID) => {
         if (landingTracking && typeof clientID === 'string' && clientID.trim()) {
           form.setProperty('ya_client_id', clientID);
         }
